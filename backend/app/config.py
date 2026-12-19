@@ -21,10 +21,11 @@ load_dotenv(BASE_DIR / ".env")
 
 
 def _normalizar_url(url: str) -> str:
-    """Render entrega la URL como ``postgres://``; SQLAlchemy 2 exige
-    ``postgresql://``. Sin esta corrección el despliegue falla al conectar."""
+    """Usa el controlador PostgreSQL 2 que instala el proyecto."""
     if url.startswith("postgres://"):
-        return url.replace("postgres://", "postgresql://", 1)
+        url = url.replace("postgres://", "postgresql://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
     return url
 
 
